@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="uk" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Повернення</title>
+  <meta name="description" content="Десять історій ветеранів і ветеранок, які стали частиною проєкту ПРООН з гуманітарного розмінування в Україні.">
+  <link rel="preload" as="image" href="assets/img/veterans/9833.jpg" imagesrcset="assets/img/veterans/9833-1200.jpg 800w, assets/img/veterans/9833.jpg 1600w, assets/img/veterans/9833-2400.jpg 2400w" imagesizes="100vw" fetchpriority="high">
+  <!-- UNDP Design System (same version as undp.org) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets@1.6.1/css/base-minimal.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets@1.6.1/css/components.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets@1.6.1/css/templates.min.css">
+  <!-- Page styles -->
+  <link rel="stylesheet" href="assets/css/veteran-stories.css?v=20261201b">
+</head>
+<body>
+  <!-- ===== UNDP Ukraine header (from https://www.undp.org/uk/ukraine) ===== -->
+  <header class="country-header">
+    <section class="header">
+      <div class="grid-container fluid">
+        <div class="grid-x grid-margin-x align-content-middle">
+          <div class="cell small-8 large-2 shrink align-self-middle top-left">
+            <a href="https://www.undp.org/uk/ukraine" class="logo">
+              <img src="https://cdn.jsdelivr.net/npm/@undp/design-system-assets@1.6.1/images/undp-logo-blue.svg" alt="UNDP logo">
+            </a>
+            <div class="site-title">
+              <a href="https://www.undp.org/uk/ukraine">Україна</a>
+            </div>
+          </div>
+          <div class="cell small-1 large-auto align-content-middle top-center">
+            <nav class="menu">
+              <ul>
+                <li><a href="https://www.undp.org/uk/ukraine/%D0%BF%D1%80%D0%BE-%D0%BD%D0%B0%D1%81">ПРООН В УКРАЇНІ</a></li>
+                <li><a href="https://www.undp.org/ukraine/our-focus">ЧИМ МИ ЗАЙМАЄМОСЯ</a></li>
+                <li><a href="https://www.undp.org/uk/ukraine/istorii">НАШІ РЕЗУЛЬТАТИ</a></li>
+                <li><a href="https://www.undp.org/uk/ukraine/contact-us">ДОЛУЧАЙТЕСЯ</a></li>
+              </ul>
+            </nav>
+          </div>
+          <div class="cell small-3 large-auto top-right">
+            <button class="icon-globe disabled">Глобальна</button>
+            <button class="icon-search">Search</button>
+            <div class="dropdown-language" data-dropdown-languages data-undpds-component="language-switcher">
+              <button class="blue" aria-label="English, Select your language" aria-expanded="false">Українська</button>
+              <ul role="menu" data-options>
+                <li role="menuitem"><a href="https://www.undp.org/ukraine">English</a></li>
+              </ul>
+            </div>
+            <button class="menu-hamburger" aria-label="menu-icon">
+              <span class="hamburger-line line-top"></span>
+              <span class="hamburger-line line-middle"></span>
+              <span class="hamburger-line line-bottom"></span>
+              Nav toggle
+            </button>
+          </div>
+          <div class="mobile-nav">
+            <div class="coh-row coh-row-xl coh-row-visible-xl">
+              <div class="coh-row-inner align-content-middle">
+                <div class="coh-column mobile-links" data-menu-main-options>
+                  <ul>
+                    <li><a class="cta__link cta--space" href="https://www.undp.org/uk/ukraine/%D0%BF%D1%80%D0%BE-%D0%BD%D0%B0%D1%81">ПРООН В УКРАЇНІ</a></li>
+                    <li><a class="cta__link cta--space" href="https://www.undp.org/ukraine/our-focus">ЧИМ МИ ЗАЙМАЄМОСЯ</a></li>
+                    <li><a class="cta__link cta--space" href="https://www.undp.org/uk/ukraine/istorii">НАШІ РЕЗУЛЬТАТИ</a></li>
+                    <li><a class="cta__link cta--space" href="https://www.undp.org/uk/ukraine/contact-us">ДОЛУЧАЙТЕСЯ</a></li>
+                  </ul>
+                  <div class="mobile-nav-options">
+                    <div><img src="https://cdn.jsdelivr.net/npm/@undp/design-system-assets@1.6.1/images/language.svg" alt="icon-language" width="24" height="24"></div>
+                    <div><h6>Українська</h6></div>
+                    <div class="mobile-nav-options">
+                      <div><a href="https://www.undp.org/ukraine">English</a></div>
+                    </div>
+                  </div>
+                  <div class="mobile-nav-options">
+                    <div><a href="https://www.undp.org" class="mob-globe"><img src="https://cdn.jsdelivr.net/npm/@undp/design-system-assets@1.6.1/images/globe.svg" alt="icon-global" width="24" height="24">Locations</a></div>
+                  </div>
+                </div>
+                <div class="coh-column mobile-sub-menu"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="mega-wrapper"></div>
+  </header>
+  <!-- ===== /header ===== -->
+
+  <!-- ===== Veteran stories (embeddable block) ===== -->
+  <main id="veteran-stories" class="vs">
+    <div class="vs-progress" aria-hidden="true"><span></span></div>
+    <nav aria-label="Історії"><ol class="vs-dots"></ol></nav>
+
+    <section class="vs-intro">
+      <div class="vs-intro__bg" aria-hidden="true">
+        <video data-vs-ambient autoplay muted loop playsinline preload="auto" poster="assets/video/return_bg-poster.jpg">
+          <source src="assets/video/return_bg-web.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="vs-intro__inner">
+      <div class="vs-intro__hero">
+        <h1 class="vs-intro__title">ПОВЕРНЕННЯ</h1>
+        <p class="vs-intro__subtitle">Вони повернулися з війни.<br>Тепер повертають землю&nbsp;людям</p>
+        <div class="vs-audio vs-audio--intro" data-vs-audio>
+          <audio preload="metadata" src="assets/audio/intro_ukr2.mp3"></audio>
+          <button type="button" class="vs-audio__btn" aria-label="Слухати вступ">
+            <svg class="vs-audio__icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="vs-audio__icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+          </button>
+          <div class="vs-audio__body">
+            <span class="vs-audio__label">Слухати вступ</span>
+            <input class="vs-audio__seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Позиція відтворення">
+          </div>
+          <span class="vs-audio__time" aria-live="off">0:00 / 0:36</span>
+        </div>
+        <span class="vs-scroll-cue" aria-hidden="true"></span>
+      </div>
+      <div class="vs-intro__text">
+        <p>Арт-проєкт «Повернення» — це десять фотопортретів та аудіосвідчень українських ветеранів, ветеранок та членів їхніх родин, які, попри складні життєві обставини, знайшли новий шлях у гуманітарному розмінуванні.</p>
+        <p>Хтось із них щойно повернувся з передової, хтось — із полону, хтось — із лікарні після тривалої та складної реабілітації, а хтось і досі чекає на повернення з війни своїх близьких. Але тепер усі вони разом повертають українську землю її людям, очищаючи територію від мін та роблячи її знову безпечною для життя.</p>
+        <p>Герої та героїні виставки завершили курси перекваліфікації від ПРООН та здобули новий фах у сфері гуманітарного розмінування. Більшість із них віднедавна працюють на Харківщині.</p>
+        <p class="vs-intro__credit">Авторка портретів - Марта Сирко</p>
+      </div>
+      </div>
+    </section>
+
+    <section class="vs-gallery" id="galereia" aria-label="Десять історій">
+      <ol class="vs-gallery__grid">
+        <li><a class="vs-gallery__item" href="#istoriia-1">
+          <img src="assets/img/veterans/9833-1200.jpg" srcset="assets/img/veterans/9833-1200.jpg 818w, assets/img/veterans/9833.jpg 1636w" sizes="20vw" width="818" height="1200" loading="lazy" decoding="async" alt="Максим Добрянський">
+        </a></li>
+        <li><a class="vs-gallery__item" href="#istoriia-2">
+          <img src="assets/img/veterans/9446-1200.jpg" srcset="assets/img/veterans/9446-1200.jpg 818w, assets/img/veterans/9446.jpg 1636w" sizes="20vw" width="818" height="1200" loading="lazy" decoding="async" alt="Альона Айвазян">
+        </a></li>
+        <li><a class="vs-gallery__item" href="#istoriia-3">
+          <img src="assets/img/veterans/9702-1200.jpg" srcset="assets/img/veterans/9702-1200.jpg 818w, assets/img/veterans/9702.jpg 1636w" sizes="20vw" width="818" height="1200" loading="lazy" decoding="async" alt="Юрій Киргач">
+        </a></li>
+        <li><a class="vs-gallery__item" href="#istoriia-4">
+          <img src="assets/img/veterans/0192-1200.jpg" srcset="assets/img/veterans/0192-1200.jpg 818w, assets/img/veterans/0192.jpg 1636w" sizes="20vw" width="818" height="1200" loading="lazy" decoding="async" alt="Микита Татьянко">
+        </a></li>
+        <li><a class="vs-gallery__item" href="#istoriia-5">
+          <img src="assets/img/veterans/0118-1200.jpg" srcset="assets/img/veterans/0118-1200.jpg 818w, assets/img/veterans/0118.jpg 1636w" sizes="20vw" width="818" height="1200" loading="lazy" decoding="async" alt="Вікторія Бондаренко">
+        </a></li>
+        <li><a class="vs-gallery__item" href="#istoriia-6">
+          <img src="assets/img/veterans/9776-1200.jpg" srcset="assets/img/veterans/9776-1200.jpg 818w, assets/img/veterans/9776.jpg 1636w" sizes="20vw" width="818" height="1200" loading="lazy" decoding="async" alt="Денис Рябко">
+        </a></li>
+        <li><a class="vs-gallery__item" href="#istoriia-7">
+          <img src="assets/img/veterans/9624-1200.jpg" srcset="assets/img/veterans/9624-1200.jpg 818w, assets/img/veterans/9624.jpg 1636w" sizes="20vw" width="818" height="1200" loading="lazy" decoding="async" alt="Сергій Телятник">
+        </a></li>
+        <li><a class="vs-gallery__item" href="#istoriia-8">
+          <img src="assets/img/veterans/9846-1200.jpg" srcset="assets/img/veterans/9846-1200.jpg 818w, assets/img/veterans/9846.jpg 1636w" sizes="20vw" width="818" height="1200" loading="lazy" decoding="async" alt="Євгенія Кавун">
+        </a></li>
+        <li><a class="vs-gallery__item" href="#istoriia-9">
+          <img src="assets/img/veterans/9647-1200.jpg" srcset="assets/img/veterans/9647-1200.jpg 818w, assets/img/veterans/9647.jpg 1636w" sizes="20vw" width="818" height="1200" loading="lazy" decoding="async" alt="Володимир Борзаков">
+        </a></li>
+        <li><a class="vs-gallery__item" href="#istoriia-10">
+          <img src="assets/img/veterans/9936-1200.jpg" srcset="assets/img/veterans/9936-1200.jpg 818w, assets/img/veterans/9936.jpg 1636w" sizes="20vw" width="818" height="1200" loading="lazy" decoding="async" alt="Павло Повпико та Анастасія Сілакова">
+        </a></li>
+      </ol>
+    </section>
+
+    <section class="vs-section">
+      <div class="vs-stage" aria-hidden="false">
+        <div class="vs-stage__fixed">
+        <div class="vs-frame vs-frame--center" data-bg="assets/img/veterans/9833-1200.jpg">
+          <div class="vs-frame__bg" style="background-image:url('assets/img/veterans/9833-1200.jpg')"></div>
+          <figure class="vs-frame__photo" style="--vs-pos:50% 40%">
+            <img src="assets/img/veterans/9833.jpg" srcset="assets/img/veterans/9833-1200.jpg 800w, assets/img/veterans/9833.jpg 1600w, assets/img/veterans/9833-2400.jpg 2400w" sizes="100vw" alt="Портрет: чоловік із протезом ноги сидить на стільці" fetchpriority="high" decoding="async">
+          </figure>
+        </div>
+          <span class="vs-credit">Фото: Марта Сирко / ПРООН в Україні</span>
+        </div>
+      </div>
+      <div class="vs-content">
+      <div class="vs-step" data-frame="0" id="istoriia-1" data-slide="1" data-name="Максим Добрянський">
+        <article class="vs-card">
+          <p class="vs-card__num">01 / 10</p>
+          <h2 class="vs-card__name">Максим Добрянський, 33</h2>
+          <p class="vs-card__role">Ветеран · Фахівець з нетехнічного обстеження територій та інформування населення про мінну небезпеку</p>
+          <blockquote class="vs-quote">Я можу на власному прикладі показати людям, до чого може призвести необережне поводження з мінами. Я кайфую від того, що я комусь потрібен і що моя робота важлива</blockquote>
+          <div class="vs-audio" data-vs-audio>
+            <audio preload="metadata" src="assets/audio/1_Maxim.mp3"></audio>
+            <button type="button" class="vs-audio__btn" aria-label="Слухати історію">
+              <svg class="vs-audio__icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="vs-audio__icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+            </button>
+            <div class="vs-audio__body">
+              <span class="vs-audio__label">Слухати історію</span>
+              <input class="vs-audio__seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Позиція відтворення">
+            </div>
+            <span class="vs-audio__time" aria-live="off">0:00 / 1:20</span>
+          </div>
+          <p>Мені боляче, я вставав, мені боляче. В мене ще другої ноги немає.</p>
+          <p>Мене звуть Максим. Я з Харкова. Я командиром роти був, з 2022-го року воюю. До вторгнення я працював на залізниці. Йшов на війну, щоб захистити свою родину.</p>
+          <p>Я служив на Бахмутському та Авдіївському напрямках. У Бахмуті я був командиром взводу, тільки прийшов — молодий офіцер.</p>
+          <p>22 вересня 2023 року я йшов зранку, ще було темно. Не побачивши, що з дрона кинули міну, я наступив на неї, відлетів, ніг не відчував…</p>
+          <p>Два роки і чотири місяці лікування поспіль — це було найважче. І коли я просидів тиждень вдома, мені вже набридло. Розумієте, мені треба «двіж-паріж». І коли я звернувся вже у центр зайнятості, я шукав — вони пропонували різні вакансії. І тут — гуманітарне розмінування.</p>
+          <p>У нас 40 ветеранів і ми всі разом допомагаємо одне одному, робимо роботу, нетехнічний огляд, інформуємо. І дуже цьому радий, що я можу на своєму прикладі людям показати, що це таке, як зберегти їхнє життя та здоров'я.</p>
+          <p>Це кропітка робота, але нам все подобається, ми кайфуємо від того, що ми комусь потрібні.</p>
+        </article>
+      </div>
+      <div class="vs-step vs-step--tail" data-frame="0" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="vs-section">
+      <div class="vs-stage" aria-hidden="false">
+        <div class="vs-stage__fixed">
+        <div class="vs-frame vs-frame--center" data-bg="assets/img/veterans/9446-1200.jpg">
+          <div class="vs-frame__bg"></div>
+          <figure class="vs-frame__photo" style="--vs-pos:50% 25%">
+            <img data-src="assets/img/veterans/9446.jpg" data-srcset="assets/img/veterans/9446-1200.jpg 800w, assets/img/veterans/9446.jpg 1600w, assets/img/veterans/9446-2400.jpg 2400w" sizes="100vw" alt="Портрет: жінка з довгим волоссям дивиться вгору" decoding="async">
+          </figure>
+        </div>
+          <span class="vs-credit">Фото: Марта Сирко / ПРООН в Україні</span>
+        </div>
+      </div>
+      <div class="vs-content">
+      <div class="vs-step vs-step--right" data-frame="0" id="istoriia-2" data-slide="2" data-name="Альона Айвазян">
+        <article class="vs-card">
+          <p class="vs-card__num">02 / 10</p>
+          <h2 class="vs-card__name">Альона Айвазян, 32</h2>
+          <p class="vs-card__role">Дружина військовослужбовця · Фахівчиня з нетехнічного обстеження територій та інформування населення про мінну небезпеку</p>
+          <blockquote class="vs-quote">Я мрію, щоб моя донька могла самостійно спокійно виходити на вулицю, а я не переймалася, що з нею може щось трапитися</blockquote>
+          <div class="vs-audio" data-vs-audio>
+            <audio preload="metadata" src="assets/audio/2_Alyona.mp3"></audio>
+            <button type="button" class="vs-audio__btn" aria-label="Слухати історію">
+              <svg class="vs-audio__icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="vs-audio__icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+            </button>
+            <div class="vs-audio__body">
+              <span class="vs-audio__label">Слухати історію</span>
+              <input class="vs-audio__seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Позиція відтворення">
+            </div>
+            <span class="vs-audio__time" aria-live="off">0:00 / 2:36</span>
+          </div>
+          <p>Гуманітарне розмінування — це професія майбутнього. На один рік війни — десь вісім-десять років роботи для сапера. Це потрібно комусь робити.</p>
+          <p>Я — Альона. До вторгнення я була маркетологинею, дизайнеркою і трішки займалася волонтерською діяльністю. Жила своє звичайне життя і взагалі ні про що не думала. А вже у 2022-му році життя змінилося.</p>
+          <p>Мій чоловік — військовий, він мені постійно казав, що дуже багато сіл Харківської області, Донецької області, вони ворогом заміновані. Розказував, що вони не могли заїхати на позиції, бо всі будинки в селі були заміновані. І каже: «Нам краще десь бути в лісах, закопуватися, ніж заходити в якийсь дім, бо він просто підірветься разом з нами».</p>
+          <p>І для мене це так було… Прямо всердині штовхнуло мене — а чому сапери не працюють?!</p>
+          <p>Зараз дуже мало саперів, і от я для себе вирішила, що цей новий напрямок стане для мене і поштовхом в майбутнє.</p>
+          <p>Дуже багато і від подруг я чула: «Де ти працюєш? Що ти робиш? Це ж небезпечно!».</p>
+          <p>Було багато в мою сторону питань: навіщо воно мені потрібно, «ти ж дівчинка!»</p>
+          <p>Я не кажу, що я там роблю прямо надприродну роботу, але для мене ця робота дуже важлива, тому що ворог заміновує, вже не просто скидає міни, а він вже їх в іграшки додає, в телефони, в павербанки.</p>
+          <p>Наприклад, той же хлопець із Краснокутська: він підняв звичайну ручку просто і почав клацати цією ручкою — і стався підрив.</p>
+          <p>Я мрію, щоб моя донька спокійно могла самостійно виходити на вулицю, я не переймалася, що щось може трапитися з нею. Я мрію про спокійне життя, про те, що люди повернуться у свої домівки, про те, що життя налагодиться. Воно не буде, як тоді, десь до 2022-го року, воно буде ще кращим! Я мрію про краще життя і безпечне небо.</p>
+        </article>
+      </div>
+      <div class="vs-step vs-step--tail" data-frame="0" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="vs-section">
+      <div class="vs-stage" aria-hidden="false">
+        <div class="vs-stage__fixed">
+        <div class="vs-frame vs-frame--center" data-bg="assets/img/veterans/9702-1200.jpg">
+          <div class="vs-frame__bg"></div>
+          <figure class="vs-frame__photo" style="--vs-pos:50% 30%">
+            <img data-src="assets/img/veterans/9702.jpg" data-srcset="assets/img/veterans/9702-1200.jpg 800w, assets/img/veterans/9702.jpg 1600w, assets/img/veterans/9702-2400.jpg 2400w" sizes="100vw" alt="Портрет: усміхнений літній чоловік із довгими вусами" decoding="async">
+          </figure>
+        </div>
+          <span class="vs-credit">Фото: Марта Сирко / ПРООН в Україні</span>
+        </div>
+      </div>
+      <div class="vs-content">
+      <div class="vs-step" data-frame="0" id="istoriia-3" data-slide="3" data-name="Юрій Киргач">
+        <article class="vs-card">
+          <p class="vs-card__num">03 / 10</p>
+          <h2 class="vs-card__name">Юрій Киргач, 64</h2>
+          <p class="vs-card__role">Ветеран · Фахівець з нетехнічного обстеження територій та інформування населення про мінну небезпеку</p>
+          <blockquote class="vs-quote">Серце крається, коли дивишся, що земля стоїть, пустує. Колись вона комусь приносила дохід, комусь радувала серце. За допомогою гуманітарних розміновувачів вернеться земля і будуть люди щось вирощувати, будуватися там наново</blockquote>
+          <div class="vs-audio" data-vs-audio>
+            <audio preload="metadata" src="assets/audio/3_Kyrgach.mp3"></audio>
+            <button type="button" class="vs-audio__btn" aria-label="Слухати історію">
+              <svg class="vs-audio__icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="vs-audio__icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+            </button>
+            <div class="vs-audio__body">
+              <span class="vs-audio__label">Слухати історію</span>
+              <input class="vs-audio__seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Позиція відтворення">
+            </div>
+            <span class="vs-audio__time" aria-live="off">0:00 / 1:29</span>
+          </div>
+          <p>Серце крається, дивишся: земля стоїть, пустує. Колись вона комусь приносила, як кажуть, дохід, комусь радувала серце, щось людина там вирощувала, працювали.</p>
+          <p>Я — Юрій Киргач, одружений, дітки. Жив, як всі люди, а потім прийшов 2014-й рік. Пішов тоді на контракт. Був вибір стати водієм, а тут – сапер. Думаю, дай попробую! Сподобалось, і так як я творча людина, почало це у мене успішно виходити.</p>
+          <p>У 2020-му звільнився, трішки відпочив і тільки повномасштабна почалася — 26-го числа я вже був на фронті. Трішки я пробув, потім мене списали за віком уже.</p>
+          <p>Я нічого не знав про гуманітарне розмінування. Мені подзвонили, запросили на співбесіду, я приїхав, думаю — дай попробую.</p>
+          <p>Робота військових саперів робиться для того, щоб російські війська не заходили на територію, а робота гуманітарних саперів робиться для того, щоб громадяни України вільно ходили по цій землі.</p>
+          <p>За допомогою гуманітарних саперів вернеться земля і будуть люди радіти, щось вирощувати, будуть будуватися наново на цій землі.</p>
+        </article>
+      </div>
+      <div class="vs-step vs-step--tail" data-frame="0" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="vs-section">
+      <div class="vs-stage" aria-hidden="false">
+        <div class="vs-stage__fixed">
+        <div class="vs-frame vs-frame--center" data-bg="assets/img/veterans/0192-1200.jpg">
+          <div class="vs-frame__bg"></div>
+          <figure class="vs-frame__photo" style="--vs-pos:50% 20%">
+            <img data-src="assets/img/veterans/0192.jpg" data-srcset="assets/img/veterans/0192-1200.jpg 800w, assets/img/veterans/0192.jpg 1600w, assets/img/veterans/0192-2400.jpg 2400w" sizes="100vw" alt="Портрет: молодий чоловік із заплющеними очима" decoding="async">
+          </figure>
+        </div>
+          <span class="vs-credit">Фото: Марта Сирко / ПРООН в Україні</span>
+        </div>
+      </div>
+      <div class="vs-content">
+      <div class="vs-step" data-frame="0" id="istoriia-4" data-slide="4" data-name="Микита Татьянко">
+        <article class="vs-card">
+          <p class="vs-card__num">04 / 10</p>
+          <h2 class="vs-card__name">Микита Татьянко, 23</h2>
+          <p class="vs-card__role">Ветеран · Сапер</p>
+          <blockquote class="vs-quote">Я пробув у російському полоні 1161 день. Коли повернувся додому, то почав ходити на різні курси, зокрема на програму з гуманітарного розмінування. Це один зі способів зайняти себе чимось, відволікатись від думок про полон, і взагалі зайняти свою голову корисною справою</blockquote>
+          <div class="vs-audio" data-vs-audio>
+            <audio preload="metadata" src="assets/audio/4_Mykyta.mp3"></audio>
+            <button type="button" class="vs-audio__btn" aria-label="Слухати історію">
+              <svg class="vs-audio__icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="vs-audio__icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+            </button>
+            <div class="vs-audio__body">
+              <span class="vs-audio__label">Слухати історію</span>
+              <input class="vs-audio__seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Позиція відтворення">
+            </div>
+            <span class="vs-audio__time" aria-live="off">0:00 / 2:19</span>
+          </div>
+          <p>Після війни залишається ехо війни. Це нерозірвані снаряди, бомби, міни і оце ехо війни має хтось прибирати, бо це ехо війни може забрати ще дуже-дуже багато життів і наробити дуже багато шкоди.</p>
+          <p>Мене звати Микита. В дитинстві войнушки постійно якісь у нас були у дворі. Тому я думаю, в принципі, те, що я пішов в армію добровольцем в 18 років, це було очікувано.</p>
+          <p>Ми всі розуміли, до чого воно йде, і 24 лютого ми вже були готові, ми окопувалися. Ми якраз були на ротації в населеному пункті Широкине, це Донецька область, це одне з найближчих сіл до міста Маріуполь.</p>
+          <p>В Маріуполі була дуже велика гуманітарна катастрофа, почався голод. Люди почали вже полювати на кішок, собак. Вони робили це задля того, щоб вижити.</p>
+          <p>Місто було оточене: було два кільця — одне було всередині, інше назовні, щоб до нас не змогли прорватися і зробити деблокаду.</p>
+          <p>В полон я потрапив 4 квітня 2022 року. Що можу сказати взагалі про всі місця утримання російського полону? Виховна бесіда — це катування. Тобто, коли вони кажуть, що вони когось забрали на виховну бесіду або пішли на виховну бесіду, то це означало, що тебе зараз будуть катувати.</p>
+          <p>Те, як годують військовополонених у російських місцях утримання, є просто неприпустимим. Я повернувся з полону з вагою 53 кг при зрості 1,81 м.</p>
+          <p>У полоні я пробув 1161 день. Нас поміняли 09.06.2025.</p>
+          <p>Коли вже закінчив реабілітацію і повернувся додому, я почав ходити на різні курси, пішов на програму з гуманітарного розмінування. Це один зі способів зайняти себе чимось, відволікатись від думок про полон, про ще щось і зайняти свою голову взагалі корисною справою.</p>
+          <p>В цілому мені просто хочеться відчувати себе корисним після служби, що мій уділ — це не тільки стріляти з автомата, перев'язувати людей, а що навіть після служби я можу зробити щось корисне для моєї країни, для суспільства.</p>
+        </article>
+      </div>
+      <div class="vs-step vs-step--tail" data-frame="0" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="vs-section">
+      <div class="vs-stage" aria-hidden="false">
+        <div class="vs-stage__fixed">
+        <div class="vs-frame vs-frame--center" data-bg="assets/img/veterans/0118-1200.jpg">
+          <div class="vs-frame__bg"></div>
+          <figure class="vs-frame__photo" style="--vs-pos:50% 30%">
+            <img data-src="assets/img/veterans/0118.jpg" data-srcset="assets/img/veterans/0118-1200.jpg 800w, assets/img/veterans/0118.jpg 1600w, assets/img/veterans/0118-2400.jpg 2400w" sizes="100vw" alt="Портрет: жінка з короткою темною стрижкою дивиться вгору" decoding="async">
+          </figure>
+        </div>
+          <span class="vs-credit">Фото: Марта Сирко / ПРООН в Україні</span>
+        </div>
+      </div>
+      <div class="vs-content">
+      <div class="vs-step vs-step--right" data-frame="0" id="istoriia-5" data-slide="5" data-name="Вікторія Бондаренко">
+        <article class="vs-card">
+          <p class="vs-card__num">05 / 10</p>
+          <h2 class="vs-card__name">Вікторія Бондаренко, 46</h2>
+          <p class="vs-card__role">Дружина військовослужбовця · Саперка</p>
+          <blockquote class="vs-quote">Я впевнена, що ця професія саме для жінок. Наші хлопці на фронті нас захищають, а ми будемо розміновувати, ми будемо робити безпечними наші міста для наших дітей, щоб вони могли вільно гуляти і грати, як раніше</blockquote>
+          <div class="vs-audio" data-vs-audio>
+            <audio preload="metadata" src="assets/audio/5_Bondarenko.mp3"></audio>
+            <button type="button" class="vs-audio__btn" aria-label="Слухати історію">
+              <svg class="vs-audio__icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="vs-audio__icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+            </button>
+            <div class="vs-audio__body">
+              <span class="vs-audio__label">Слухати історію</span>
+              <input class="vs-audio__seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Позиція відтворення">
+            </div>
+            <span class="vs-audio__time" aria-live="off">0:00 / 2:01</span>
+          </div>
+          <p>Війна в мене забрала все, що я будувала.</p>
+          <p>Я — Бондаренко Вікторія, я з міста Слов'янськ.</p>
+          <p>Я працювала залізничною диспетчеркою на Слов'янській ТЕС, це було таке дуже велике підприємство, нічого там не залишилось.</p>
+          <p>До війни в мене було все. У мене була робота, яку я дуже любила. У мене був мій колектив. У мене 24 роки безперервного стажу.</p>
+          <p>У мене був дуже гарний будинок, який ми будували. Зараз, на жаль, нічого цього немає.</p>
+          <p>Як би не було складно, все добре, ми тримаємось.</p>
+          <p>Мій чоловік зараз воює, я залишилась без роботи. Я не знала, що мені робити, щось шукала. Мені почали траплятися такі вакансії, як демінер. Мені дуже це стало близько. Я захотіла якось теж бути корисною.</p>
+          <p>Я впевнена, що ця професія саме для жінок. Наші хлопці на фронті намагаються нас захищати, а ми будемо розміновувати, ми будемо робити безпечними наші міста для наших дітей, щоб вони могли вільно гуляти кругом, до лісу, знаєте, як раніше було…</p>
+          <p>А хто, якщо не ми? Чого боятися? Вже скільки можна боятися? Ні, зовсім не страшно. Коли так залишаєшся і тобі вже немає чого втрачати, взагалі нічого втрачати, то питаєш: заради чого це все? Хочеться, щоб якийсь внесок був, щоб це було не просто так.</p>
+          <p>Я собою пишаюся.</p>
+        </article>
+      </div>
+      <div class="vs-step vs-step--tail" data-frame="0" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="vs-section">
+      <div class="vs-stage" aria-hidden="false">
+        <div class="vs-stage__fixed">
+        <div class="vs-frame vs-frame--center" data-bg="assets/img/veterans/9776-1200.jpg">
+          <div class="vs-frame__bg"></div>
+          <figure class="vs-frame__photo" style="--vs-pos:50% 40%">
+            <img data-src="assets/img/veterans/9776.jpg" data-srcset="assets/img/veterans/9776-1200.jpg 800w, assets/img/veterans/9776.jpg 1600w, assets/img/veterans/9776-2400.jpg 2400w" sizes="100vw" alt="Портрет: чоловік сидить, спершись руками на коліна" decoding="async">
+          </figure>
+        </div>
+          <span class="vs-credit">Фото: Марта Сирко / ПРООН в Україні</span>
+        </div>
+      </div>
+      <div class="vs-content">
+      <div class="vs-step vs-step--top" data-frame="0" id="istoriia-6" data-slide="6" data-name="Денис Рябко">
+        <article class="vs-card">
+          <p class="vs-card__num">06 / 10</p>
+          <h2 class="vs-card__name">Денис Рябко, 30</h2>
+          <p class="vs-card__role">Ветеран · Фахівець з нетехнічного обстеження територій та&nbsp;інформування населення про мінну небезпеку</p>
+          <blockquote class="vs-quote">Я отримав важке поранення з частковою ампутацією лівої кисті. Повернення до цивільного життя було досить складним. Але зараз свій військовий досвід я можу використовувати у цивільному житті і приносити користь моїй країні</blockquote>
+          <div class="vs-audio" data-vs-audio>
+            <audio preload="metadata" src="assets/audio/6_Riabko.mp3"></audio>
+            <button type="button" class="vs-audio__btn" aria-label="Слухати історію">
+              <svg class="vs-audio__icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="vs-audio__icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+            </button>
+            <div class="vs-audio__body">
+              <span class="vs-audio__label">Слухати історію</span>
+              <input class="vs-audio__seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Позиція відтворення">
+            </div>
+            <span class="vs-audio__time" aria-live="off">0:00 / 2:27</span>
+          </div>
+          <p>Два цвинтаря ми розміновували. Ніхто не розумів навіщо, але там були залишені боєприпаси. Також там була встановлена вибухівка. Вона чекала не військових, вона чекала цивільне населення.</p>
+          <p>Мене звати Денис. Здобув освіту сапера (розмінування). І майже чотири роки поспіль виконував завдання. Це було у 2016-му році. Виїжджали на виклики цивільних. Зазвичай це були залишки вибухонебезпечних предметів з Другої світової війни.</p>
+          <p>З початку повномасштабної війни я від самого Києва до білоруського кордону пройшов пішки, розміновуючи всю територію. Російські військові відступили від своїх позицій, залишили після себе дуже багато вибухонебезпечних предметів. Вони мінували узбіччя доріг, сільські дороги.</p>
+          <p>Під час виконання завдання з розмінування я отримав важке поранення з частковою ампутацією лівої кисті.</p>
+          <p>Повернення до цивільного життя було досить важким. У мене була проблема, тому що я не міг себе знайти. Потім вирішив стати на біржу праці і мені запропонували варіант спробувати себе в гуманітарному розмінуванні. Це здалося мені дуже гарною ідеєю, тому що свій військовий досвід я можу використовувати у цивільному житті і приносити користь нашій країні.</p>
+          <p>На даний час я займаюся нетехнічним обстеженням — це обстеження території з безпечної ділянки, тобто ми не заходимо на саме поле, яке досліджуємо. Ми проводимо опитування цивільного населення, яке живе поруч, і робимо висновки, що цю ділянку потрібно розміновувати або провести нетехнічне розмінування дистанційними засобами.</p>
+          <p>Поки у мене є можливість, я хочу розмінувати та привести у безпечний стан якомога більше нашої території, щоб люди могли користуватись цією землею, щоб ми повернулись до звичайного життя.</p>
+        </article>
+      </div>
+      <div class="vs-step vs-step--tail" data-frame="0" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="vs-section">
+      <div class="vs-stage" aria-hidden="false">
+        <div class="vs-stage__fixed">
+        <div class="vs-frame vs-frame--center" data-bg="assets/img/veterans/9624-1200.jpg">
+          <div class="vs-frame__bg"></div>
+          <figure class="vs-frame__photo" style="--vs-pos:50% 40%">
+            <img data-src="assets/img/veterans/9624.jpg" data-srcset="assets/img/veterans/9624-1200.jpg 800w, assets/img/veterans/9624.jpg 1600w, assets/img/veterans/9624-2400.jpg 2400w" sizes="100vw" alt="Портрет: чоловік у чорній футболці дивиться вбік" decoding="async">
+          </figure>
+        </div>
+          <span class="vs-credit">Фото: Марта Сирко / ПРООН в Україні</span>
+        </div>
+      </div>
+      <div class="vs-content">
+      <div class="vs-step" data-frame="0" id="istoriia-7" data-slide="7" data-name="Сергій Телятник">
+        <article class="vs-card">
+          <p class="vs-card__num">07 / 10</p>
+          <h2 class="vs-card__name">Сергій Телятник, 42</h2>
+          <p class="vs-card__role">Ветеран · Фахівець з нетехнічного обстеження територій та інформування населення про мінну небезпеку</p>
+          <blockquote class="vs-quote">Після того, як я отримав поранення, думав, що вже все, що я — відпрацьований матеріал, що нікому не потрібний. Але в Бога були інші плани на мене. Я дуже задоволений тим, що можу досі допомагати людям</blockquote>
+          <div class="vs-audio" data-vs-audio>
+            <audio preload="metadata" src="assets/audio/7_Telyatnyk.mp3"></audio>
+            <button type="button" class="vs-audio__btn" aria-label="Слухати історію">
+              <svg class="vs-audio__icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="vs-audio__icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+            </button>
+            <div class="vs-audio__body">
+              <span class="vs-audio__label">Слухати історію</span>
+              <input class="vs-audio__seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Позиція відтворення">
+            </div>
+            <span class="vs-audio__time" aria-live="off">0:00 / 2:31</span>
+          </div>
+          <p>Я думав, що вже все. Я — відпрацьований матеріал, нікому не потрібний.</p>
+          <p>Мене звати Сергій. До війни працював у Харкові у «Житлобуді» на будівництві. Пів Харкова — це моя робота з хлопцями.</p>
+          <p>Коли почалось повномасштабне вторгнення, мені дуже хотілось піти туди, щоб допомогти. Так, я не воїн, я будівельник, але хотілося захистити свою сім'ю, український народ і українську землю, тому що це наше, нікому її віддавати я не збираюся.</p>
+          <p>Потрапили у Бахмут. Півтора місяці я там пробув. Бігав, думав, що безсмертний, по таких мінометних дощах, але отримав поранення 6 березня 2023 року. І це, як я вважаю, другий мій День народження.</p>
+          <p>Лікарі казали, що я народився у сорочці, що я повинен був померти, але так вийшло, що воно пробило ніс, зуби, око вибило, але я залишився живий. Я думав, що вже все. Ока немає, вода виливалася, коли пив, з носа і ока. Я сказав: «Все, я — інвалід війни, забудьте про мене, все, забудьте, що я є такий».</p>
+          <p>Боженька так зробив, що залишився я в тилу з рідними. І зараз — у гуманітарному розмінуванні. Дуже задоволений тим, що я хоч і поранений, але можу допомагати людям.</p>
+          <p>Ми проводимо нетехнічне обстеження. Люди вже самі нас викликають. І ми приїжджаємо, оглядаємо, що і як. Дрони запустив, щоб можна було оглянути, подивитися, що і як.</p>
+          <p>Швидше хотілося б розмінувати. Зараз мрія одна — щоб мир настав, щоб люди живі залишилися. Це найголовніше, про що думаєш, воно з голови не виходить. Так що, нічого — проб'ємося. Головне — не падати духом і йти вперед.</p>
+        </article>
+      </div>
+      <div class="vs-step vs-step--tail" data-frame="0" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="vs-section">
+      <div class="vs-stage" aria-hidden="false">
+        <div class="vs-stage__fixed">
+        <div class="vs-frame vs-frame--center" data-bg="assets/img/veterans/9846-1200.jpg">
+          <div class="vs-frame__bg"></div>
+          <figure class="vs-frame__photo" style="--vs-pos:50% 35%">
+            <img data-src="assets/img/veterans/9846.jpg" data-srcset="assets/img/veterans/9846-1200.jpg 800w, assets/img/veterans/9846.jpg 1600w, assets/img/veterans/9846-2400.jpg 2400w" sizes="100vw" alt="Портрет: жінка в білій сорочці сидить, склавши руки" decoding="async">
+          </figure>
+        </div>
+          <span class="vs-credit">Фото: Марта Сирко / ПРООН в Україні</span>
+        </div>
+      </div>
+      <div class="vs-content">
+      <div class="vs-step" data-frame="0" id="istoriia-8" data-slide="8" data-name="Євгенія Кавун">
+        <article class="vs-card">
+          <p class="vs-card__num">08 / 10</p>
+          <h2 class="vs-card__name">Євгенія Кавун, 43</h2>
+          <p class="vs-card__role">Дружина зниклого безвісти військовослужбовця · Фахівчиня з нетехнічного обстеження територій та інформування населення про мінну небезпеку</p>
+          <blockquote class="vs-quote">Я ніколи не хотіла бути такою сильною. У мене просто немає вибору… Коли мій чоловік зник безвісти, щось у мені зламалося і мені дуже захотілося працювати там, де я б була корисною</blockquote>
+          <div class="vs-audio" data-vs-audio>
+            <audio preload="metadata" src="assets/audio/8_Yevheniia.mp3"></audio>
+            <button type="button" class="vs-audio__btn" aria-label="Слухати історію">
+              <svg class="vs-audio__icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="vs-audio__icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+            </button>
+            <div class="vs-audio__body">
+              <span class="vs-audio__label">Слухати історію</span>
+              <input class="vs-audio__seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Позиція відтворення">
+            </div>
+            <span class="vs-audio__time" aria-live="off">0:00 / 2:36</span>
+          </div>
+          <p>Я ніколи не хотіла бути такою сильною. У мене просто немає вибору.</p>
+          <p>Моє ім'я — Євгенія. Я мама двох синів-підлітків. Я дружина військовослужбовця, який зник безвісти. Інформації про нього ніякої немає.</p>
+          <p>Чоловіка звуть Павло. Більше 20 років ми були разом. Він зник 20 листопада 2024-го року. О 9:00 ранку я йому ще відправила повідомлення, воно до нього дійшло. Він не відповідав вже. Цілий день я чекала.</p>
+          <p>Військовий, його побратим, колись він мені писав: «Паша +». І я дивлюся, що цей хлопець на зв'язку. Я йому написала.</p>
+          <p>Він відписує: «Вимушений вам повідомити, що Паша 20 числа зник безвісти. Ми відступали, у нас був бій, і Паша повернувся, щоб підірвати БК».</p>
+          <p>Я два місяці взагалі не спала. Дуже важко було, коли я вночі чула, як плачуть діти.</p>
+          <p>До цього я працювала у банку, у податковій службі — головний державний податковий ревізор-інспектор. І коли вже чоловік зник, щось в мені зламалося і мені дуже захотілося працювати в такій організації, щоб якусь користь приносити.</p>
+          <p>Я прямо цілеспрямовано шукала, дивилася, і так я потрапила у цю організацію. Я, коли вже йшла, то розуміла, чим я буду займатися — інформуванням населення [про ризики від мін та вибухонебезпечних предметів]. Ми їздимо, розповідаємо, з людьми спілкуємося. І для дітей це дуже важливо, тому що їм потрібно постійно розповідати, що це небезпека перш за все для їхнього життя, що це може завдати дуже серйозних травм і, не дай Боже, взагалі вбити.</p>
+          <p>Ми розміновуємо, робимо звіти, щоб люди могли спокійно туди зайти, тому що там же ж є і будинки, і дачні ділянки.</p>
+          <p>Я не знаю, де я беру цю силу в собі, чесно, я не розумію…</p>
+          <p>Ця робота мені дуже подобається, і я прям відчуваю, що я саме тут потрібна в даний час, і анітрохи не переживаю, що це не моє місце. Це моє місце, я впевнена.</p>
+        </article>
+      </div>
+      <div class="vs-step vs-step--tail" data-frame="0" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="vs-section">
+      <div class="vs-stage" aria-hidden="false">
+        <div class="vs-stage__fixed">
+        <div class="vs-frame vs-frame--center" data-bg="assets/img/veterans/9647-1200.jpg">
+          <div class="vs-frame__bg"></div>
+          <figure class="vs-frame__photo" style="--vs-pos:60% 30%">
+            <img data-src="assets/img/veterans/9647.jpg" data-srcset="assets/img/veterans/9647-1200.jpg 800w, assets/img/veterans/9647.jpg 1600w, assets/img/veterans/9647-2400.jpg 2400w" sizes="100vw" alt="Портрет: чоловік із татуюваннями та протезом руки" decoding="async">
+          </figure>
+        </div>
+          <span class="vs-credit">Фото: Марта Сирко / ПРООН в Україні</span>
+        </div>
+      </div>
+      <div class="vs-content">
+      <div class="vs-step" data-frame="0" id="istoriia-9" data-slide="9" data-name="Володимир Борзаков">
+        <article class="vs-card">
+          <p class="vs-card__num">09 / 10</p>
+          <h2 class="vs-card__name">Володимир Борзаков, 37</h2>
+          <p class="vs-card__role">Ветеран · Фахівець з нетехнічного обстеження територій та інформування населення про мінну небезпеку</p>
+          <blockquote class="vs-quote">Наша робота полягає у тому, щоб допомогти у розмінуванні Харківської області, щоб люди повертались, бо дуже багато забруднених полів, дуже. А це — економіка, це фермери, це робочі місця</blockquote>
+          <div class="vs-audio" data-vs-audio>
+            <audio preload="metadata" src="assets/audio/9_Borzakov.mp3"></audio>
+            <button type="button" class="vs-audio__btn" aria-label="Слухати історію">
+              <svg class="vs-audio__icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="vs-audio__icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+            </button>
+            <div class="vs-audio__body">
+              <span class="vs-audio__label">Слухати історію</span>
+              <input class="vs-audio__seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Позиція відтворення">
+            </div>
+            <span class="vs-audio__time" aria-live="off">0:00 / 1:43</span>
+          </div>
+          <p>Хлопчик піднімає руку і говорить: «Я гуляв у лісі, побачив дрон з другом. Ми підійшли, а він взяв і полетів». І ти думаєш: «Ну, камон!».</p>
+          <p>Мене звати Володимир. До вторгнення я був приватним підприємцем. Долучився я до війська в 2023-му році. Мотивація моя… Ну, тут багато говорити не треба. Мав розуміння, що рано чи пізно я буду військовим. Тим паче, у мене батько, який, на жаль, загинув, він теж військовий, отримав поранення у 2022-му році і, знаєте, він як наставник був. У нього теж була ампутація, така, як у мене — правого передпліччя. І він був категорично проти, щоб я кудись там рипався.</p>
+          <p>У 2023-му році прийняв рішення долучитись. Я проходив службу на Харківському напрямку. Саме там я і отримав поранення.</p>
+          <p>Через товариша, з яким ми працюємо, тренуємось, я дізнався про цей проєкт. Наша робота полягає у тому, щоб допомогти в безпосередньому розмінуванні Харківської області, щоб люди повертались. Дуже багато забруднених полів, дуже. Це економіка, це фермери, це робочі місця.</p>
+          <p>Крім завершення війни, ні про що не можу думати. Ну, це основа. Так, звісно, я можу сказати: «Ой, я хочу, я вболівальник Ліверпуля, так хочу на футбольний матч Ліверпуля хоч раз у житті своєму». Так, хочу, але спочатку треба вибити ворога з нашої землі й повернути людей до цивільного життя. Навіть у прикордонному місті Харкові.</p>
+        </article>
+      </div>
+      <div class="vs-step vs-step--tail" data-frame="0" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="vs-section">
+      <div class="vs-stage" aria-hidden="false">
+        <div class="vs-stage__fixed">
+        <div class="vs-frame vs-frame--center" data-bg="assets/img/veterans/9936-1200.jpg">
+          <div class="vs-frame__bg"></div>
+          <figure class="vs-frame__photo" style="--vs-pos:50% 40%">
+            <img data-src="assets/img/veterans/9936.jpg" data-srcset="assets/img/veterans/9936-1200.jpg 800w, assets/img/veterans/9936.jpg 1600w, assets/img/veterans/9936-2400.jpg 2400w" sizes="100vw" alt="Портрет: чоловік і жінка з собакою на руках" decoding="async">
+          </figure>
+        </div>
+          <span class="vs-credit">Фото: Марта Сирко / ПРООН в Україні</span>
+        </div>
+      </div>
+      <div class="vs-content">
+      <div class="vs-step vs-step--top" data-frame="0" id="istoriia-10" data-slide="10" data-name="Павло Повпико та Анастасія Сілакова">
+        <article class="vs-card">
+          <p class="vs-card__num">10 / 10</p>
+          <h2 class="vs-card__name">Павло Повпико, 31, та Анастасія Сілакова, 26</h2>
+          <p class="vs-card__role">Ветеран та його наречена · Сапери</p>
+          <blockquote class="vs-quote">У нас немає такого, щоб ми втомлювалися одне від одного. Навпаки, нам завжди мало часу разом, тому ми й на навчання ходимо разом, і працюємо разом. Ми бачимо свою місію в очищенні території від вибухонебезпечних предметів, бо плануємо жити в Україні і хочемо, щоб тут жили наші діти</blockquote>
+          <div class="vs-audio" data-vs-audio>
+            <audio preload="metadata" src="assets/audio/10_Pavlo_Nastya.mp3"></audio>
+            <button type="button" class="vs-audio__btn" aria-label="Слухати історію">
+              <svg class="vs-audio__icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="vs-audio__icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+            </button>
+            <div class="vs-audio__body">
+              <span class="vs-audio__label">Слухати історію</span>
+              <input class="vs-audio__seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Позиція відтворення">
+            </div>
+            <span class="vs-audio__time" aria-live="off">0:00 / 2:21</span>
+          </div>
+          <p>Україна — це найбільш забруднена країна у світі мінно-вибуховими предметами.</p>
+          <p><strong>Павло:</strong> Мене звати Павло. До повномасштабного вторгнення я був менеджером з продажів різних товарів, починаючи від шин автомобільних і закінчуючи агротехнікою. Десь за місяць після початку повномасштабного вторгнення я долучився до лав Збройних сил.</p>
+          <p><strong>Анастасія:</strong> Мене звати Анастасія. Я не змогла бути постійно на відстані з моїм нареченим, їздила за ним хвостиком усюди. Тобто де він, там і я.</p>
+          <p><strong>Павло:</strong> Нашу собаку звуть Фрея. Ми її завжди беремо з собою, як на навчання, так і на війну вона їздила, як і моя жінка.</p>
+          <p>Під час служби виконував бойові задачі у Сумській, Харківській, Донецькій, Запорізькій областях. І демобілізувався за сімейними обставинами. Мій брат у грудні 2025 року загинув, виконуючи бойове розпорядження. Він був у мене санітаром евакуаційної машини, і в них поцілив ворожий FPV-дрон. Через пів року після його смерті я прийняв рішення закінчити службу і присвятити себе іншій сфері діяльності, але також пов'язаній із захистом громадян та України.</p>
+          <p><strong>Анастасія:</strong> Я дуже хотіла долучитися до війська, але для мене там не було посади, плюс мене наречений відмовляв. Пішла з ним разом на гуманітарне розмінування.</p>
+          <p><strong>Павло:</strong> У нас немає такого, що ми одне від одного втомлюємось. Нам, навпаки, мало часу разом, і тому ми і на навчання разом, і працювати разом.</p>
+          <p><strong>Анастасія:</strong> Розмінуванням буде потрібно займатись вже зараз, тому що на це буде дуже багато років потрібно. Ще наші правнуки точно цим будуть займатись. І потрібно зараз залучати якомога більшу кількість людей.</p>
+          <p><strong>Павло:</strong> Я вбачаю місію — допомагати очищувати територію від вибухонебезпечних речовин, бо я планую тут жити, планую, щоб тут жили мої діти, мій племінник. Я хочу, щоб він також тут жив, жив безпечно.</p>
+        </article>
+      </div>
+      <div class="vs-step vs-step--tail" data-frame="0" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="vs-outro">
+      <div class="vs-outro__inner">
+        <p>Проєкт з підготовки ветеранів, ветеранок та їхніх рідних до роботи у сфері гуманітарного розмінування реалізується Програмою розвитку ООН (ПРООН) в Україні спільно з Міністерством економіки та довкілля України, Міністерством у справах ветеранів України та за підтримки Уряду Італії.</p>
+      </div>
+
+      <div class="vs-logos">
+        <a href="https://www.aics.gov.it/"><img src="assets/img/logos/aics-logo.png" width="480" height="400" alt="Agenzia Italiana per la Cooperazione allo Sviluppo (AICS)"></a>
+        <a href="https://www.undp.org/uk/ukraine"><img src="https://cdn.jsdelivr.net/npm/@undp/design-system-assets@1.6.1/images/undp-logo-blue.svg" width="60" height="122" alt="ПРООН в Україні"></a>
+      </div>
+    </section>
+  </main>
+  <!-- ===== /veteran stories ===== -->
+
+  <!-- ===== UNDP Ukraine footer (from https://www.undp.org/uk/ukraine) ===== -->
+  <footer class="footer">
+    <div class="grid-x">
+      <div class="cell medium-10 medium-offset-1">
+        <div class="grid-x footer-head">
+          <div class="cell large-5 cell-12">
+            <div class="footer-logo">
+              <a href="https://www.undp.org/"><img src="https://cdn.jsdelivr.net/npm/@undp/design-system-assets@1.6.1/images/undp-logo-white.svg" alt="UNDP logo"></a>
+              <h5><p>United Nations</p><p>Development Programme</p></h5>
+            </div>
+          </div>
+        </div>
+        <div class="grid-x grid-margin-x" data-accordion="mobile" data-undpds-component="footer">
+          <div class="cell large-8 small-12">
+            <div class="grid-x grid-margin-x footer-items">
+              <div class="cell footer-item">
+                <button type="button" id="footer-item-1" class="footer-heading desktop-event-none" aria-controls="footer-panel-1" aria-expanded="false">ПРООН В УКРАЇНІ</button>
+                <div id="footer-panel-1" class="footer-panel desktop-visible" aria-labelledby="footer-item-1" role="region">
+                  <a class="footer-menu-item light" href="https://www.undp.org/uk/ukraine/%D0%BF%D1%80%D0%BE-%D0%BD%D0%B0%D1%81">Про нас</a>
+                  <a class="footer-menu-item light" href="https://www.undp.org/uk/ukraine/nasha-komanda">Наша команда</a>
+                  <a class="footer-menu-item light" href="https://www.undp.org/uk/ukraine/nashi-partnery">Наші партнери</a>
+                  <a class="footer-menu-item light" href="https://www.undp.org/uk/ukraine/funding-and-delivery">Фінансування та виконання бюджету</a>
+                </div>
+              </div>
+              <div class="cell footer-item">
+                <button type="button" id="footer-item-2" class="footer-heading desktop-event-none" aria-controls="footer-panel-2" aria-expanded="false">ЧИМ МИ ЗАЙМАЄМОСЯ</button>
+                <div id="footer-panel-2" class="footer-panel desktop-visible" aria-labelledby="footer-item-2" role="region">
+                  <a class="footer-menu-item light" href="https://www.undp.org/ukraine/our-focus">Наші теми</a>
+                  <a class="footer-menu-item light" href="https://www.undp.org/uk/ukraine/tsili-staloho-rozvytku">Цілі сталого розвитку</a>
+                </div>
+              </div>
+              <div class="cell footer-item">
+                <button type="button" id="footer-item-3" class="footer-heading desktop-event-none" aria-controls="footer-panel-3" aria-expanded="false">НАШІ РЕЗУЛЬТАТИ</button>
+                <div id="footer-panel-3" class="footer-panel desktop-visible" aria-labelledby="footer-item-3" role="region">
+                  <a class="footer-menu-item light" href="https://www.undp.org/uk/ukraine/news-centre">Новини</a>
+                  <a class="footer-menu-item light" href="https://www.undp.org/uk/ukraine/publications">Публікації</a>
+                  <a class="footer-menu-item light" href="https://www.undp.org/uk/ukraine/istorii">Історії</a>
+                  <a class="footer-menu-item light" href="https://www.undp.org/uk/ukraine/proyekty">Проєкти</a>
+                  <a class="footer-menu-item light" href="https://www.undp.org/uk/ukraine/blogy">Блоги</a>
+                </div>
+              </div>
+              <div class="cell footer-item">
+                <button type="button" id="footer-item-4" class="footer-heading desktop-event-none" aria-controls="footer-panel-4" aria-expanded="false">ДОЛУЧАЙТЕСЯ</button>
+                <div id="footer-panel-4" class="footer-panel desktop-visible" aria-labelledby="footer-item-4" role="region">
+                  <a class="footer-menu-item light" href="https://www.undp.org/uk/ukraine/contact-us">Контакти</a>
+                  <a class="footer-menu-item light" href="https://www.undp.org/uk/ukraine/jobs">Вакансії</a>
+                  <a class="footer-menu-item light" href="https://www.undp.org/uk/ukraine/zakupivli">Закупівлі</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="cell large-4">
+            <div class="icons-search">
+              <span class="icon-globe"><img src="https://cdn.jsdelivr.net/npm/@undp/design-system-assets@1.6.1/images/globe-white.svg" alt="icon-global" width="24" height="24"></span>
+              <a class="icon" href="https://www.undp.org/uk/ukraine" aria-label="Search"><img src="https://cdn.jsdelivr.net/npm/@undp/design-system-assets@1.6.1/images/search-white.svg" alt="icon-search" width="24" height="24"></a>
+            </div>
+            <ul class="footer-links">
+              <li><a href="https://www.undp.org/accountability/audit/investigations">Повідомити про обман, порушення або неналежну поведінку</a></li>
+              <li><a href="https://www.undp.org/social-and-environmental-compliance-review-and-stakeholder-response-mechanism">Гаряча лінія з соціальних та екологічних питань</a></li>
+              <li><a href="https://www.undp.org/scam-alert">Запобігання шахрайству</a></li>
+              <li><a href="https://www.undp.org/copyright-terms-use">Умови використання</a></li>
+            </ul>
+            <ul class="footer-icons">
+              <li><a href="https://www.facebook.com/UNDPUkraine/" class="facebook" title="Facebook">facebook</a></li>
+              <li><a href="https://twitter.com/undpukraine" class="x-twitter" title="Twitter">x-twitter</a></li>
+              <li><a href="https://www.instagram.com/undpukraine/" class="instagram" title="Instagram">instagram</a></li>
+              <li><a href="https://www.linkedin.com/company/undp-ukraine/" class="linkedin" title="Linkedin">linkedin</a></li>
+              <li><a href="https://www.youtube.com/user/UNDPUA" class="youtube" title="YouTube">youtube</a></li>
+              <li><a href="https://www.flickr.com/photos/undpukraine/albums" class="flickr" title="flickr">flickr</a></li>
+              <li><a href="https://undpukraine.medium.com/" class="medium" title="Medium">medium</a></li>
+              <li><a href="https://undpukraine.exposure.co/" class="exposure" title="Exposure">exposure</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-copyright"></div>
+      </div>
+    </div>
+  </footer>
+  <!-- ===== /footer ===== -->
+
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@undp/design-system-assets@1.6.1/js/all.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@undp/design-system-assets@1.6.1/js/init.js" defer></script>
+  <script src="assets/js/veteran-stories.js?v=20261201b" defer></script>
+</body>
+</html>

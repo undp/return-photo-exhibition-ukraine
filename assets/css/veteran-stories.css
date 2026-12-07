@@ -1,0 +1,1063 @@
+/* =========================================================================
+   Veteran stories — photo scrollytelling
+   Scoped under .vs so it can be dropped into an undp.org page body.
+   Section mechanics follow the "Reveal" + "Background scrollmation"
+   patterns used in long-form photo stories:
+   - every section owns a clipped "stage" whose media is position:fixed,
+     so the next photo is uncovered like a curtain as the previous section
+     scrolls away;
+   - inside a section the frames switch (crossfade or slide-up) as the
+     text cards scroll over them.
+   ========================================================================= */
+
+.vs {
+  --vs-bg: #0b0b0b;
+  --vs-fg: #fff;
+  --vs-muted: rgba(255, 255, 255, .72);
+  --vs-accent: var(--undpds-color-blue-600, #006eb5);
+  --vs-accent-light: var(--undpds-color-blue-300, #6babeb);
+  --vs-card-bg: transparent;
+  /* Söhne Breit has no Cyrillic, so Ukrainian headings use Proxima Nova only */
+  --vs-head: var(--undpds-font-family-proximanova, ProximaNova), "Helvetica Neue", Arial, sans-serif;
+  --vs-body: var(--undpds-font-family-proximanova, ProximaNova), "Helvetica Neue", Arial, sans-serif;
+  --vs-fade: 1s;
+  --vs-up: .9s;
+
+  position: relative;
+  background: var(--vs-bg);
+  color: var(--vs-fg);
+  font-family: var(--vs-body);
+}
+
+.vs *,
+.vs *::before,
+.vs *::after { box-sizing: border-box; }
+
+/* ---------- Section + clipped stage (the "reveal" curtain) ---------- */
+
+.vs-section {
+  position: relative;
+  background: var(--vs-bg);
+}
+
+.vs-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  /* Clip the fixed media to this section's box. clip needs an absolutely
+     positioned element; clip-path covers browsers that dropped `clip`. */
+  clip: rect(0, auto, auto, 0);
+  clip-path: inset(0);
+  pointer-events: none;
+}
+
+.vs-stage__fixed {
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100lvh;
+}
+
+/* ---------- Frames (one photo each) ---------- */
+
+.vs-frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--vs-bg);
+}
+
+/* blurred full-bleed backdrop, so portrait photos sit on a soft field */
+.vs-frame__bg {
+  position: absolute;
+  inset: -6%;
+  background: center / cover no-repeat;
+  filter: blur(28px) brightness(.32) grayscale(1);
+  transform: scale(1.08);
+}
+
+.vs-frame__photo {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  margin: 0;
+  /* subtle scroll-linked push-in (Ken Burns), driven by --vs-p from JS */
+  transform: scale(calc(1.06 - .06 * var(--vs-p, 0)));
+  transform-origin: 50% 40%;
+  will-change: transform;
+}
+
+.vs-frame__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--vs-pos, 50% 30%);
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+
+.vs-frame__photo img.is-loaded { opacity: 1; }
+
+/* legibility gradient on the text side */
+.vs-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Desktop: wide, uncropped portrait that pans from its top to its bottom
+   while the section scrolls (--vs-q: 0 → 1, set by JS) */
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  .vs { --vs-photo-w: 100%; } /* % of the screen (not vw, which includes the scrollbar) */
+  .vs-frame__photo {
+    top: 0;
+    bottom: auto;
+    width: var(--vs-photo-w);
+    /* photo taller than the screen: move it up by the overflow */
+    transform: translateY(calc((100vh - 100%) * var(--vs-q, 0)));
+    transform: translateY(calc((100lvh - 100%) * var(--vs-q, 0)));
+  }
+  .vs-frame__photo img {
+    height: auto;
+    object-fit: initial;
+  }
+  .vs-frame--right .vs-frame__photo {
+    right: 0;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22%);
+            mask-image: linear-gradient(to right, transparent 0, #000 22%);
+  }
+  .vs-frame--left .vs-frame__photo {
+    left: 0;
+    -webkit-mask-image: linear-gradient(to left, transparent 0, #000 22%);
+            mask-image: linear-gradient(to left, transparent 0, #000 22%);
+  }
+  .vs-frame--center .vs-frame__photo {
+    left: calc((100% - var(--vs-photo-w)) / 2);
+  }
+}
+
+/* Mobile / portrait screens: photo fills the screen */
+@media (max-width: 899.98px), (max-aspect-ratio: 1/1) {
+  .vs-frame__photo { left: 0; right: 0; }
+  .vs-frame::after {
+    background: linear-gradient(to bottom, rgba(0,0,0,0) 45%, rgba(0,0,0,.55) 100%);
+  }
+}
+
+/* Story open ("Читати історію"): the whole photo fits the screen, no crop,
+   no pan, no zoom; the blurred backdrop fills the sides */
+.vs-section.is-reading .vs-frame__photo {
+  top: var(--vs-intro-top, 0px); /* below the site's fixed header */
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: auto;
+  transform: none;
+  -webkit-mask-image: none;
+          mask-image: none;
+}
+.vs-section.is-reading .vs-frame__photo img {
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 50%;
+}
+/* desktop: put the fitted photo beside the text, not under it
+   (text column = 6vw page margin + the card, --vs-card-w) */
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  .vs { --vs-text-col: calc(6vw + var(--vs-card-w) + 2vw); }
+  .vs-section.is-reading .vs-frame__photo { left: var(--vs-text-col); right: 48px; } /* 48px: the dots */
+  .vs-section.is-reading:has(.vs-step--right) .vs-frame__photo { left: 2vw; right: var(--vs-text-col); }
+}
+/* the switch between the two layouts is animated in JS (morphPhotos) */
+
+/* ---------- Frame transitions inside a section ---------- */
+
+/* fade: frames crossfade */
+.vs-section[data-transition="fade"] .vs-frame {
+  opacity: 0;
+  transition: opacity var(--vs-fade) ease-in-out;
+}
+.vs-section[data-transition="fade"] .vs-frame.is-active { opacity: 1; }
+
+/* up: the next frame slides up over the previous one */
+.vs-section[data-transition="up"] .vs-frame {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path var(--vs-up) cubic-bezier(.7, 0, .2, 1);
+}
+.vs-section[data-transition="up"] .vs-frame:first-child,
+.vs-section[data-transition="up"] .vs-frame.is-past,
+.vs-section[data-transition="up"] .vs-frame.is-active { clip-path: inset(0); }
+
+/* ---------- Scrolling content ---------- */
+
+.vs-content {
+  position: relative;
+  z-index: 1;
+}
+
+.vs-step {
+  min-height: 100vh;
+  min-height: 100lvh;
+  display: flex;
+  align-items: center;
+  padding: 18vh 6vw;
+}
+
+.vs-step--tail { min-height: 70vh; padding: 0; }
+
+.vs-step--right { justify-content: flex-end; }
+.vs-step--center { justify-content: center; }
+/* desktop: text at the very end of the slide, so it arrives when the photo has panned
+   down to its bottom; no photo-only tail after it (not used by any slide at the moment) */
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  .vs-step--bottom { align-items: flex-end; padding-bottom: 6vh; }
+  .vs-step--bottom + .vs-step--tail { min-height: 0; }
+  /* text early in the slide, while the photo still shows its upper part
+     (e.g. the dark top-left of slide 10); the photo keeps panning down after it */
+  .vs-step.vs-step--top[data-slide] { padding-top: 40vh; }
+  #istoriia-6.vs-step--top[data-slide] { padding-top: 80vh; } /* slide 6: the text starts beside his chin */
+}
+
+@media (max-width: 899.98px), (max-aspect-ratio: 1/1) {
+  .vs-step,
+  .vs-step--right,
+  .vs-step--center { justify-content: center; align-items: flex-end; padding: 40vh 16px 12vh; }
+}
+
+/* free space before each slide's text, so the photo is seen on its own first.
+   --vs-photo-gap: how much scrolling of photo-only (150vh = one and a half screens) */
+.vs { --vs-photo-gap: 140vh; }
+.vs-step[data-slide] { padding-top: calc(var(--vs-photo-gap) + 18vh); }
+@media (max-width: 899.98px), (max-aspect-ratio: 1/1) {
+  .vs-step[data-slide] { padding-top: calc(var(--vs-photo-gap) + 40vh); }
+}
+
+/* Slide typography (Proxima Nova):
+     name  (h2)          Bold 700 (Semibold 600 on the UNDP CDN has no Cyrillic)
+     quote (blockquote)  Regular Italic 400
+     story (.vs-story)   Regular 400
+   --vs-card-w: the text column (≈60 characters per line of story text) */
+.vs { --vs-card-w: 560px; } /* sizes below follow the design (Figma at 0.511 scale) */
+
+.vs-card {
+  width: min(var(--vs-card-w), 100%);
+  padding: 32px 48px 36px;
+  background: var(--vs-card-bg);
+  color: var(--vs-fg);
+  /* no box behind the text: a soft shadow keeps it readable on the photo */
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .75), 0 0 18px rgba(0, 0, 0, .55);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1);
+}
+
+.vs-card.is-visible { opacity: 1; transform: none; }
+
+@media (max-width: 599.98px) {
+  .vs-card { padding: 24px 22px 26px; font-size: 1rem; }
+}
+
+.vs-card p { margin: 0 0 1em; color: var(--vs-fg); font-size: inherit; line-height: inherit; }
+.vs-card p:last-child { margin-bottom: 0; }
+
+.vs-card__num {
+  font-family: var(--vs-head);
+  font-weight: 700;
+  font-size: .8125rem !important;
+  letter-spacing: .12em;
+  color: var(--vs-accent-light) !important;
+  margin-bottom: .75em !important;
+}
+
+.vs-card__name {
+  font-family: var(--vs-head);
+  font-weight: 700;
+  font-style: normal;
+  font-size: clamp(1.625rem, 2.4vw, 34px);
+  line-height: 1.08;
+  letter-spacing: -.01em;
+  text-transform: none;
+  color: var(--vs-fg);
+  margin: 0 0 .42em;
+}
+
+.vs-card__role {
+  font-size: clamp(.9375rem, 1.2vw, 17.5px) !important;
+  line-height: 1.12 !important;
+  text-transform: none;
+  letter-spacing: 0;
+  color: rgba(255, 255, 255, .85) !important;
+  margin-bottom: 1.6em !important;
+}
+
+.vs-quote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--vs-head);
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(1.125rem, 1.4vw, 20px);
+  line-height: 1.1;
+  color: var(--vs-fg);
+  quotes: "«" "»";
+}
+.vs-card .vs-quote:not(:last-child) { margin-bottom: 2rem; } /* quote → audio/story in the same card */
+.vs-quote::before { content: open-quote; }
+.vs-quote::after { content: close-quote "."; } /* «…». — the period after the closing quote (so the quotes in the HTML end without one) */
+
+.vs-credit {
+  position: absolute;
+  z-index: 2;
+  right: 16px;
+  bottom: 12px;
+  font-size: .75rem;
+  letter-spacing: .03em;
+  color: rgba(255, 255, 255, .6);
+  pointer-events: none;
+}
+
+/* ---------- Hero (first screen) ---------- */
+
+.vs-hero-title {
+  max-width: 820px;
+  opacity: 1;
+}
+
+.vs-kicker {
+  display: inline-block;
+  margin: 0 0 1.25rem;
+  padding: 6px 12px;
+  background: var(--vs-accent);
+  color: #fff;
+  font-family: var(--vs-head);
+  font-weight: 700;
+  font-size: .8rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.vs-hero-title h1,
+.vs-hero-title h2 {
+  margin: 0 0 1.5rem;
+  font-family: var(--vs-head);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 6vw, 5.25rem);
+  line-height: 1;
+  letter-spacing: -.02em;
+  color: #fff;
+  text-transform: none;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, .5);
+}
+
+.vs-lead {
+  max-width: 560px;
+  margin: 0;
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, .9);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, .6);
+}
+
+/* ---------- Intro text slide (before the first photo) ---------- */
+
+.vs-intro {
+  position: relative;
+  z-index: 1;
+  padding: 0 6vw clamp(96px, 14vh, 160px);
+  background: var(--vs-bg);
+  isolation: isolate;
+  overflow: clip;
+}
+
+/* background video: stays screen-sized (sticky) while the intro text scrolls over it */
+.vs-intro__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.vs-intro__bg video {
+  position: sticky;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  max-height: 100%;
+  object-fit: cover;
+}
+.vs-intro__bg::after { /* darken so the white text stays readable */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, .38), rgba(0, 0, 0, .55) 60%, var(--vs-bg));
+}
+
+.vs-intro__inner {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* first screen: only the title and subtitle. --vs-intro-top (set by the script)
+   is how far down the page the intro starts, i.e. the fixed site header */
+.vs-intro__hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100vh - var(--vs-intro-top, 0px));
+  min-height: calc(100svh - var(--vs-intro-top, 0px));
+  padding: 48px 0 96px;
+}
+.vs-intro__text { padding-top: clamp(48px, 10vh, 120px); }
+
+.vs-intro__title {
+  margin: 0 0 2rem;
+  font-family: var(--vs-head);
+  font-weight: 700;
+  font-size: clamp(3rem, 9vw, 7.5rem);
+  line-height: .95;
+  letter-spacing: -.02em;
+  text-transform: none;
+  color: #fff;
+}
+.vs-intro__title::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 6px;
+  margin-top: 1.75rem;
+  background: var(--vs-accent);
+}
+
+.vs-intro p {
+  margin: 0 0 1.25em;
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  line-height: 1.6;
+  color: var(--vs-muted);
+}
+
+.vs-intro .vs-intro__lead {
+  font-family: var(--vs-head);
+  font-weight: 700; /* the DS semibold (600) Proxima Nova lacks Cyrillic */
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+  line-height: 1.35;
+  color: #fff;
+}
+
+.vs-intro .vs-intro__subtitle {
+  margin: -.25rem 0 0;
+  font-family: var(--vs-head);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 3.2vw, 2.5rem);
+  line-height: 1.2;
+  letter-spacing: -.01em;
+  color: #fff;
+}
+
+/* intro player: under the subtitle, the same waveform pill as the slide players
+   (the shared rules below are written for both); only its width and spacing differ */
+.vs-intro .vs-audio.vs-audio--intro { /* (.vs-audio twice: beats the shared rules further down) */
+  flex: none; /* the hero is a column flexbox: the shared 250px basis would set the height */
+  width: min(340px, 100%);
+  margin: 1.8rem 0 0 -7px; /* sticks out a little past the text edge, like the card pills */
+}
+
+.vs-intro .vs-intro__credit {
+  margin: 2.5rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, .2);
+  font-size: .95rem;
+  letter-spacing: .02em;
+  color: rgba(255, 255, 255, .6);
+}
+
+/* "Нагору" (added by the script): bottom right of each slide, back to the gallery */
+.vs-gallery { scroll-margin-top: var(--vs-intro-top, 0px); } /* land below the fixed site header */
+.vs-totop { /* sticky: stays at the bottom right of the screen for the whole slide */
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  pointer-events: none; /* the strip is full width: let clicks through to the text */
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 calc(6vw + 24px) 72px 6vw; /* +24px: clear of the dots; 72px: above the photo credit */
+}
+.vs-totop__btn { /* round icon button */
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, .55);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .35);
+  color: #fff;
+  text-decoration: none;
+  transition: background .2s, border-color .2s;
+}
+.vs-totop__btn:hover { border-color: #fff; background: rgba(0, 0, 0, .55); color: #fff; }
+.vs-totop__btn:focus-visible { outline: 2px solid var(--vs-accent-light); outline-offset: 3px; }
+.vs-totop__btn svg { width: 28px; height: 28px; fill: currentColor; }
+@media (max-width: 899.98px), (max-aspect-ratio: 1/1) {
+  .vs-totop { padding: 0 40px 56px 16px; }
+}
+
+/* ---------- Partner logos (very bottom of the stories, above the site footer) ---------- */
+
+.vs-logos {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(40px, 8vw, 96px);
+  padding: clamp(40px, 6vh, 64px) 6vw 0;
+  background: #fff; /* both logos are made for a light background */
+}
+.vs-logos img { display: block; width: auto; height: clamp(88px, 11vw, 128px); }
+/* the UNDP design system draws an animated red underline on links with background-image */
+.vs-logos a,
+.vs-logos a:hover,
+.vs-logos a:focus { display: block; border: 0; text-decoration: none; background: none; transition: none; }
+.vs-logos a:focus-visible { outline: 2px solid var(--vs-accent); outline-offset: 6px; }
+
+/* ---------- Gallery: all ten portraits at a glance (5 × 2), each links to its story ---------- */
+
+.vs-gallery {
+  position: relative;
+  z-index: 1;
+  padding: 0;
+  background: var(--vs-bg);
+}
+.vs-gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vs-gallery__grid li { margin: 0; padding: 0; }
+.vs-gallery__grid li::before { content: none; } /* the design system's list markers */
+.vs-gallery__item {
+  position: relative;
+  display: block;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  background: #1a1a1a;
+  color: #fff;
+  text-decoration: none;
+}
+.vs-gallery__item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(.85);
+  transition: transform .5s cubic-bezier(.2, .7, .2, 1), filter .3s;
+}
+.vs-gallery__item:hover img,
+.vs-gallery__item:focus-visible img { transform: scale(1.04); filter: brightness(1); }
+.vs-gallery__item:focus-visible { outline: 2px solid var(--vs-accent-light); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .vs-gallery__item img { transition: none; }
+}
+
+/* ---------- Intro audio player ---------- */
+
+.vs-audio {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: min(480px, 100%);
+  margin-top: 2rem;
+  padding: 12px 20px 12px 12px;
+  background: rgba(12, 12, 12, .7);
+  -webkit-backdrop-filter: blur(6px);
+          backdrop-filter: blur(6px);
+  border-radius: 40px;
+  pointer-events: auto;
+}
+
+.vs-audio__btn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--vs-accent);
+  color: #fff;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+.vs-audio__btn:hover { background: var(--undpds-color-blue-700, #1f5a95); transform: scale(1.05); }
+.vs-audio__btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.vs-audio__btn svg { width: 24px; height: 24px; fill: currentColor; }
+.vs-audio__icon-pause,
+.vs-audio.is-playing .vs-audio__icon-play { display: none; }
+.vs-audio.is-playing .vs-audio__icon-pause { display: block; }
+
+.vs-audio__body { flex: 1; min-width: 0; }
+
+.vs-audio__label {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--vs-head);
+  font-weight: 700;
+  font-size: .8rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+/* .vs .vs-audio input[type=range] beats the design system's range styles */
+.vs .vs-audio input[type="range"].vs-audio__seek {
+  -webkit-appearance: none;
+          appearance: none;
+  display: block;
+  width: 100%;
+  height: 4px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  box-shadow: none;
+  background: linear-gradient(to right, #fff var(--vs-audio-p, 0%), rgba(255,255,255,.3) var(--vs-audio-p, 0%));
+  cursor: pointer;
+}
+.vs .vs-audio input[type="range"].vs-audio__seek::-webkit-slider-runnable-track {
+  height: 4px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.vs .vs-audio input[type="range"].vs-audio__seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: #fff;
+  border: 0;
+  box-shadow: none;
+}
+.vs .vs-audio input[type="range"].vs-audio__seek::-moz-range-track {
+  height: 4px;
+  background: transparent;
+  border: 0;
+}
+.vs .vs-audio input[type="range"].vs-audio__seek::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 0;
+}
+.vs-audio__seek:focus-visible { outline: 2px solid var(--vs-accent-light); outline-offset: 6px; }
+
+.vs-audio__time {
+  flex: none;
+  font-size: .85rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--vs-muted);
+}
+
+.vs-audio__rate {
+  flex: none;
+  min-width: 0;
+  margin: 0;
+  padding: 4px 9px;
+  border: 1px solid rgba(255, 255, 255, .45);
+  border-radius: 14px;
+  background: transparent;
+  color: #fff;
+  font-family: var(--vs-head);
+  font-weight: 700;
+  font-size: .8rem;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+  transition: background .2s, border-color .2s, color .2s;
+}
+.vs-audio__rate:hover { border-color: #fff; }
+.vs-audio__rate.is-fast { background: #fff; border-color: #fff; color: #0c0c0c; }
+.vs-audio__rate { min-width: 2.9em; text-align: center; } /* same width for 1× / 1.5× / 2×: the label doesn't shift */
+.vs-audio__rate:focus-visible { outline: 2px solid var(--vs-accent-light); outline-offset: 3px; }
+
+/* collapsible story text (wrapper and button are added by the script) */
+.vs-story__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 75px;
+  margin: 0;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 38px;
+  background: var(--vs-pill-bg);
+  -webkit-backdrop-filter: blur(12px);
+          backdrop-filter: blur(12px);
+  color: #fff;
+  font-family: var(--vs-body);
+  font-weight: 400;
+  font-size: 1.125rem; /* 18px */
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
+  text-shadow: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .2s;
+}
+.vs-story__toggle:hover { background: var(--vs-pill-bg-hover); }
+.vs-story__toggle:focus-visible { outline: 2px solid var(--vs-accent-light); outline-offset: 3px; }
+.vs-story__toggle svg { flex: none; width: 22px; height: 22px; fill: currentColor; transition: transform .25s; }
+.vs-story__toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.vs-story { margin-top: 1.5rem; }
+.vs-story p {
+  font-family: var(--vs-body);
+  font-weight: 400;
+  font-style: normal;
+  font-size: .9375rem; /* 15px */
+  line-height: 1.12;
+  margin: 0 0 1.12em; /* one empty line between paragraphs */
+}
+.vs-story p:last-child { margin-bottom: 0; }
+
+/* open story: a panel joined to the "Читати історію" pill, which becomes its tab
+   (design: panel spans both pills, 20px corners, 25px side padding) */
+.vs-actions + .vs-story,
+.vs-story__toggle + .vs-story {
+  margin: 0 -7px; /* same outdent as the pills */
+  padding: 30px 25px 32px;
+  border-radius: 20px 0 20px 20px; /* top-right runs into the tab */
+  background: var(--vs-panel-bg);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .3);
+}
+.vs-actions:has(.vs-story__toggle[aria-expanded="true"]) .vs-audio { margin-bottom: 3px; } /* hairline gap above the panel */
+.vs-story__toggle[aria-expanded="true"],
+.vs-story__toggle[aria-expanded="true"]:hover {
+  position: relative;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  background: var(--vs-panel-bg);
+  -webkit-backdrop-filter: none;
+          backdrop-filter: none;
+}
+/* the small inward curve where the tab's left edge meets the panel */
+.vs-actions .vs-story__toggle[aria-expanded="true"]::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  bottom: 0;
+  width: 10px;
+  height: 10px;
+  background: var(--vs-panel-bg);
+  -webkit-mask: radial-gradient(circle at 0 0, transparent 9.5px, #000 10px);
+          mask: radial-gradient(circle at 0 0, transparent 9.5px, #000 10px);
+  pointer-events: none;
+}
+.vs-story:not([hidden]) { animation: vs-story-in .4s ease; }
+@keyframes vs-story-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Story card actions: [▶ Слухати історію 1.5x / waveform time] [Читати історію ▾] ---------- */
+
+.vs {
+  --vs-pill-bg: rgba(255, 255, 255, .19);
+  --vs-pill-bg-hover: rgba(255, 255, 255, .27);
+  /* open tab + story panel: flat (no backdrop blur — two blurred boxes show a seam where
+     they meet), the same white tint over a dark layer so long text stays readable */
+  --vs-panel-bg: linear-gradient(rgba(255, 255, 255, .19), rgba(255, 255, 255, .19)) rgba(0, 0, 0, .42);
+}
+
+.vs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 6px;
+  margin: 0 -7px; /* the pills stick out a little past the text edge, as in the design */
+}
+.vs-card .vs-actions .vs-story__toggle { flex: 1 1 auto; }
+
+.vs-card .vs-audio,
+.vs-intro .vs-audio--intro {
+  flex: 1 1 250px;
+  width: auto;
+  min-height: 75px;
+  gap: 12px;
+  margin: 0;
+  padding: 9px 16px 9px 11px;
+  border: 0;
+  border-radius: 38px;
+  background: var(--vs-pill-bg);
+  -webkit-backdrop-filter: blur(12px);
+          backdrop-filter: blur(12px);
+  text-shadow: none;
+}
+.vs-card .vs-audio:not(:last-child) { margin-bottom: 0; }
+.vs-card > .vs-audio { margin-bottom: 1.5rem; } /* a player without a story button */
+
+.vs-card .vs-audio__btn,
+.vs-audio--intro .vs-audio__btn { width: 56px; height: 56px; background: #fff; color: #0c0c0c; }
+.vs-card .vs-audio__btn:hover,
+.vs-audio--intro .vs-audio__btn:hover { background: #fff; transform: scale(1.05); }
+.vs-card .vs-audio__btn svg,
+.vs-audio--intro .vs-audio__btn svg { width: 26px; height: 26px; }
+
+.vs-audio__top { display: flex; align-items: center; gap: 10px; margin-bottom: 7px; }
+.vs-card .vs-audio__label,
+.vs-audio--intro .vs-audio__label {
+  margin: 0;
+  font-family: var(--vs-body);
+  font-weight: 400;
+  font-size: 1.125rem; /* 18px */
+  line-height: 1.1;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+.vs-card .vs-audio__rate,
+.vs-audio--intro .vs-audio__rate {
+  padding: 1px 5px;
+  border-color: rgba(255, 255, 255, .85);
+  border-radius: 8px;
+  font-family: var(--vs-body);
+  font-weight: 400;
+  font-size: 11px;
+}
+
+.vs-audio__track { position: relative; display: flex; align-items: flex-end; gap: 9px; }
+.vs-audio__wave {
+  flex: 1;
+  min-width: 0;
+  height: 16px;
+  /* the bars are a mask (set by the script); the fill shows the playback position */
+  background: linear-gradient(to right, #fff var(--vs-audio-p, 0%), rgba(255, 255, 255, .5) var(--vs-audio-p, 0%));
+  -webkit-mask-size: 100% 100%;
+          mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+}
+/* the real slider: invisible, laid over the waveform (still draggable and keyboard-operable) */
+.vs .vs-card .vs-audio input[type="range"].vs-audio__seek,
+.vs .vs-audio--intro input[type="range"].vs-audio__seek {
+  position: absolute;
+  left: 0;
+  right: 42px; /* not over the time */
+  bottom: -6px;
+  width: auto;
+  height: 28px;
+  opacity: 0;
+}
+.vs-audio__track:has(.vs-audio__seek:focus-visible) .vs-audio__wave { outline: 2px solid var(--vs-accent-light); outline-offset: 4px; }
+.vs-card .vs-audio__time,
+.vs-audio--intro .vs-audio__time {
+  min-width: 33px;
+  font-size: 12px;
+  line-height: 1;
+  color: #fff;
+}
+
+@media (max-width: 599.98px) {
+  .vs-actions { margin: 0 -4px; }
+  .vs-card .vs-audio { flex-basis: 100%; } /* phones: the pills stack; the tab is full width */
+  .vs-actions + .vs-story { margin: 0 -4px; padding: 24px 20px 26px; border-radius: 0 0 20px 20px; }
+  .vs-actions .vs-story__toggle[aria-expanded="true"]::before { display: none; }
+  .vs-card .vs-audio, .vs-intro .vs-audio--intro { min-height: 64px; padding: 8px 14px 8px 8px; }
+  .vs-card .vs-audio__btn, .vs-audio--intro .vs-audio__btn { width: 48px; height: 48px; }
+  .vs-card .vs-audio__label, .vs-audio--intro .vs-audio__label, .vs-story__toggle { font-size: 1.0625rem; }
+  .vs-story__toggle { min-height: 56px; }
+}
+
+@media (max-width: 599.98px) {
+  .vs-audio { gap: 12px; margin-top: 1.5rem; padding-right: 16px; }
+  .vs-audio__btn { width: 44px; height: 44px; }
+}
+
+.vs-scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 28px; /* of the intro's first screen */
+  z-index: 2;
+  width: 28px;
+  height: 44px;
+  margin-left: -14px;
+  border: 2px solid rgba(255, 255, 255, .7);
+  border-radius: 14px;
+  transition: opacity .4s;
+}
+.vs-scroll-cue::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  width: 4px;
+  height: 8px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: #fff;
+  animation: vs-cue 1.6s ease-in-out infinite;
+}
+@keyframes vs-cue {
+  0% { transform: translateY(0); opacity: 1; }
+  80%, 100% { transform: translateY(14px); opacity: 0; }
+}
+
+.vs-hero .vs-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(0,0,0,.65) 0%, rgba(0,0,0,.15) 60%, rgba(0,0,0,0) 100%);
+}
+
+@media (max-width: 899.98px), (max-aspect-ratio: 1/1) {
+  .vs-hero .vs-step:first-child { align-items: flex-end; padding-bottom: 16vh; }
+  .vs-hero .vs-frame::before {
+    background: linear-gradient(to bottom, rgba(0,0,0,.1) 30%, rgba(0,0,0,.8) 100%);
+  }
+}
+
+/* ---------- Navigation: progress bar + slide dots ---------- */
+
+.vs-progress {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  height: 4px;
+  background: transparent;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .3s;
+}
+.vs-progress span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--vs-accent);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--vs-progress, 0));
+}
+
+.vs-dots {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  z-index: 50;
+  transform: translateY(-50%);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s, visibility .3s;
+}
+.vs.is-in-story .vs-dots,
+.vs.is-in-story .vs-progress { opacity: 1; visibility: visible; }
+
+.vs-dots li { margin: 0; padding: 0; list-style: none; }
+.vs-dots li::before { display: none; }
+
+.vs-dots button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  width: auto;
+  min-width: 0;
+  height: 26px;
+  margin: 0;
+  padding: 0 0 0 10px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: #fff;
+  font: 700 .75rem/1 var(--vs-head);
+  letter-spacing: .08em;
+}
+.vs-dots button span {
+  opacity: 0;
+  transform: translateX(6px);
+  transition: opacity .2s, transform .2s;
+  text-shadow: 0 1px 6px rgba(0,0,0,.8);
+}
+.vs-dots button::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, .85);
+  background: transparent;
+  transition: background .2s, transform .2s;
+  box-shadow: 0 0 6px rgba(0,0,0,.4);
+}
+.vs-dots button:hover span,
+.vs-dots button:focus-visible span,
+.vs-dots button[aria-current="true"] span { opacity: 1; transform: none; }
+.vs-dots button[aria-current="true"]::after { background: #fff; transform: scale(1.25); }
+.vs-dots button:focus-visible { outline: 2px solid var(--vs-accent-light); outline-offset: 2px; }
+
+@media (max-width: 599.98px) {
+  .vs-dots { right: 6px; }
+  .vs-dots button { height: 22px; }
+  .vs-dots button span { display: none; }
+}
+
+/* ---------- Closing (light) section ---------- */
+
+.vs-outro {
+  position: relative;
+  z-index: 1;
+  background: #fff;
+  color: #232e3d;
+  padding: clamp(64px, 10vw, 140px) 6vw;
+}
+.vs-outro__inner { max-width: 760px; margin: 0 auto; }
+.vs-outro h2 {
+  font-family: var(--vs-head);
+  font-weight: 700;
+  font-size: clamp(1.8rem, 3.5vw, 3rem);
+  line-height: 1.1;
+  color: #000;
+  text-transform: none;
+  margin: 0 0 1.5rem;
+}
+.vs-outro p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  margin: 0 0 1.25rem;
+  color: #232e3d;
+}
+
+/* ---------- Without JS / reduced motion ---------- */
+
+.vs:not(.vs-js) .vs-card { opacity: 1; transform: none; }
+.vs:not(.vs-js) .vs-frame__photo img { opacity: 1; }
+.vs:not(.vs-js) .vs-section[data-transition] .vs-frame:first-child { opacity: 1; clip-path: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vs { --vs-fade: .01s; --vs-up: .01s; }
+  /* drop the zoom; the desktop pan stays (it only moves when the user scrolls) */
+  .vs-frame__photo { --vs-p: 1; }
+  .vs-card { transition: none; opacity: 1; transform: none; }
+  .vs-scroll-cue::before { animation: none; }
+}
