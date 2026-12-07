@@ -122,7 +122,9 @@
     btn.className = 'vs-story__toggle';
     btn.setAttribute('aria-expanded', 'false');
     btn.setAttribute('aria-controls', story.id);
-    btn.innerHTML = '<span>Читати історію</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>';
+    // label: from <main data-vs-read-label="…"> (e.g. the English page), Ukrainian by default
+    btn.innerHTML = '<span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>';
+    btn.firstChild.textContent = root.getAttribute('data-vs-read-label') || 'Читати історію';
     story.parentNode.insertBefore(btn, story);
 
     // the player and this button sit side by side, as one row of pills
@@ -140,7 +142,7 @@
     function setOpen(open) {
       story.hidden = !open;
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      // the label stays "Читати історію" (as in the design); the arrow flips and
+      // the label stays the same (as in the design); the arrow flips and
       // aria-expanded tells screen readers whether it's open
       // desktop: while the story is open, show this slide's photo whole (fitted to the screen);
       // phones/tablets: no photo switch at all
@@ -210,7 +212,8 @@
       var n = String(i + 1).padStart(2, '0');
       var name = step.getAttribute('data-name') || '';
       btn.type = 'button';
-      btn.setAttribute('aria-label', 'Історія ' + (i + 1) + (name ? ': ' + name : ''));
+      // "Історія 1: …" by default; <main data-vs-story-label="Story"> for another language
+      btn.setAttribute('aria-label', (root.getAttribute('data-vs-story-label') || 'Історія') + ' ' + (i + 1) + (name ? ': ' + name : ''));
       btn.innerHTML = '<span>' + n + '</span>';
       btn.addEventListener('click', function () {
         // land on the free screen above the text: the photo first, text follows on scroll
@@ -242,8 +245,11 @@
       if (!content) return;
       var wrap = document.createElement('div');
       wrap.className = 'vs-totop';
-      wrap.innerHTML = '<a class="vs-totop__btn" href="#galereia" aria-label="Нагору, до галереї історій" title="Нагору">' +
+      wrap.innerHTML = '<a class="vs-totop__btn" href="#galereia">' +
         '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14l5-5 5 5z"/></svg></a>';
+      // texts: Ukrainian by default; <main data-vs-totop-label="…" data-vs-totop-title="…"> for another language
+      wrap.firstChild.setAttribute('aria-label', root.getAttribute('data-vs-totop-label') || 'Нагору, до галереї історій');
+      wrap.firstChild.setAttribute('title', root.getAttribute('data-vs-totop-title') || 'Нагору');
       wrap.firstChild.addEventListener('click', function (e) {
         e.preventDefault();
         gallery.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
@@ -271,6 +277,17 @@
     return 'data:image/svg+xml,' + encodeURIComponent(svg);
   }
 
+  // player texts: Ukrainian by default; another language sets them on <main>:
+  //   data-vs-pause-label="Pause"  data-vs-resume-label="Resume"
+  //   data-vs-speed-label="Playback speed: {speed}. Click to change"  ({speed} → "1.5×")
+  var PAUSE = root.getAttribute('data-vs-pause-label') || 'Пауза';
+  var RESUME = root.getAttribute('data-vs-resume-label') || 'Продовжити';
+  var SPEED_LABEL = root.getAttribute('data-vs-speed-label');
+  function speedLabel(r) {
+    if (SPEED_LABEL) return SPEED_LABEL.replace('{speed}', String(r) + '×');
+    return 'Швидкість відтворення: ' + String(r).replace('.', ',') + '×. Натисніть, щоб змінити';
+  }
+
   root.querySelectorAll('[data-vs-audio]').forEach(function (player) {
     var audio = player.querySelector('audio');
     var btn = player.querySelector('.vs-audio__btn');
@@ -290,7 +307,7 @@
     rate.className = 'vs-audio__rate';
     var showRate = function (r) {
       rate.textContent = String(r) + '×';
-      rate.setAttribute('aria-label', 'Швидкість відтворення: ' + String(r).replace('.', ',') + '×. Натисніть, щоб змінити');
+      rate.setAttribute('aria-label', speedLabel(r));
       rate.classList.toggle('is-fast', r !== 1); // highlighted when faster than normal
     };
     showRate(1);
@@ -347,7 +364,7 @@
     }
     function setState(playing) {
       player.classList.toggle('is-playing', playing);
-      var text = playing ? 'Пауза' : (audio.currentTime > 0 && !audio.ended ? 'Продовжити' : idleText);
+      var text = playing ? PAUSE : (audio.currentTime > 0 && !audio.ended ? RESUME : idleText);
       btn.setAttribute('aria-label', text);
       if (label) label.textContent = text;
     }
