@@ -309,6 +309,9 @@
 .vs-card .vs-quote:not(:last-child) { margin-bottom: 2rem; } /* quote → audio/story in the same card */
 .vs-quote::before { content: open-quote; }
 .vs-quote::after { content: close-quote "."; } /* «…». — the period after the closing quote (so the quotes in the HTML end without one) */
+/* English: “….” — English quote marks; the period is in the HTML, inside the quote */
+.vs[lang|="en"] .vs-quote { quotes: "\201C" "\201D"; }
+.vs[lang|="en"] .vs-quote::after { content: close-quote; }
 
 .vs-credit {
   position: absolute;
