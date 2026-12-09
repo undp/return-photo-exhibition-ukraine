@@ -430,6 +430,12 @@
   text-transform: none;
   color: #fff;
 }
+/* H1: Sohne Breit, as in the UNDP design system (https://design.undp.org, Typography → Heading).
+   The design system's Sohne Breit has Latin letters only: Cyrillic text (the Ukrainian page)
+   falls back to Proxima Nova, as the design system itself does for Ukrainian */
+.vs h1,
+.vs .vs-intro__title { font-family: var(--undpds-font-family-sohnebreit, SohneBreit, ProximaNova, sans-serif); }
+.vs[lang|="en"] .vs-intro__title { letter-spacing: 0; } /* Sohne Breit is already wide: no tightening */
 .vs-intro__title::after {
   content: "";
   display: block;
