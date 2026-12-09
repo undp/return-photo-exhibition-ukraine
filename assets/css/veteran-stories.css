@@ -529,7 +529,7 @@
   flex-wrap: wrap;
   gap: clamp(40px, 8vw, 96px);
   padding: clamp(40px, 6vh, 64px) 6vw 0;
-  background: #fff; /* both logos are made for a light background */
+  background: #fff; /* the partner logo is made for a light background */
 }
 .vs-logos img { display: block; width: auto; height: clamp(88px, 11vw, 128px); }
 /* the UNDP design system draws an animated red underline on links with background-image */
