@@ -789,11 +789,13 @@
 /* ---------- Story card actions: [▶ Слухати історію 1.5x / waveform time] [Читати історію ▾] ---------- */
 
 .vs {
-  --vs-pill-bg: rgba(255, 255, 255, .19);
-  --vs-pill-bg-hover: rgba(255, 255, 255, .27);
-  /* open tab + story panel: flat (no backdrop blur — two blurred boxes show a seam where
-     they meet), the same white tint over a dark layer so long text stays readable */
-  --vs-panel-bg: linear-gradient(rgba(255, 255, 255, .19), rgba(255, 255, 255, .19)) rgba(0, 0, 0, .42);
+  /* pills and story panel: a light tint over a dark layer, dark enough that the white text
+     keeps WCAG AA contrast (4.5:1) even over the brightest photo (white): ≈ #757575 there */
+  --vs-pill-bg: linear-gradient(rgba(255, 255, 255, .1), rgba(255, 255, 255, .1)) rgba(0, 0, 0, .6);
+  --vs-pill-bg-hover: linear-gradient(rgba(255, 255, 255, .14), rgba(255, 255, 255, .14)) rgba(0, 0, 0, .6);
+  /* open tab + story panel: the same colour, flat (no backdrop blur — two blurred boxes
+     show a seam where they meet) */
+  --vs-panel-bg: var(--vs-pill-bg);
 }
 
 .vs-actions {
