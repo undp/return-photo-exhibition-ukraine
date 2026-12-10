@@ -1072,3 +1072,74 @@
   .vs-card { transition: none; opacity: 1; transform: none; }
   .vs-scroll-cue::before { animation: none; }
 }
+
+/* ---------- Simple site header: lies over the intro video and scrolls away with the page ----------
+   [UNDP logo] UKRAINE / Return ..................................... [文A ENGLISH ⌄]
+   The logo hangs from the top edge, as in the UNDP design system's country header. */
+.vs-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 0 24px;
+  color: #fff;
+  pointer-events: none; /* only its links take clicks: the video stays under it */
+}
+.vs-header a,
+.vs-header .dropdown-language { pointer-events: auto; }
+.vs-header__logo { flex: none; display: block; line-height: 0; background: none; }
+.vs-header__logo img { display: block; width: 60px; height: auto; }
+.vs-header__titles { display: flex; flex-direction: column; align-items: flex-start; padding-top: 34px; }
+.vs-header .vs-header__site {
+  padding-bottom: 4px;
+  border-bottom: 2px solid rgba(255, 255, 255, .7);
+  background: none;
+  color: #fff;
+  font-family: var(--vs-head);
+  font-size: .875rem;
+  font-weight: 400;
+  letter-spacing: .04em;
+  line-height: 1.2;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: border-color .2s;
+}
+.vs-header .vs-header__site:hover,
+.vs-header .vs-header__site:focus-visible { border-bottom-color: #fff; }
+.vs-header__page {
+  margin-top: 10px;
+  font-family: var(--vs-head);
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+.vs-header__site,
+.vs-header__page,
+.vs-header__lang button { text-shadow: 0 1px 8px rgba(0, 0, 0, .45); } /* readable over the bright parts of the video */
+.vs-header__lang { margin-left: auto; padding-top: 38px; }
+.vs-header__lang ul { left: auto; right: 0; min-width: 100%; }
+.vs-header__lang ul li a { color: #000; white-space: nowrap; }
+@media (max-width: 599.98px) {
+  .vs-header { gap: 14px; padding: 0 16px; }
+  .vs-header__logo img { width: 40px; }
+  .vs-header__titles { padding-top: 20px; }
+  .vs-header__page { margin-top: 6px; font-size: 1.0625rem; }
+  .vs-header__lang { padding-top: 22px; }
+}
+
+/* ---------- UNDP footer: black background (the design system's footer is UNDP blue) ---------- */
+.footer { background-color: #000; }
+
+/* ---------- UNDP footer, "simple" variant: phone layout as in the current design system ----------
+   Design system 1.6.1 (loaded here) stacks the footer bottom in reverse on phones
+   (Terms → icons → ©); its newer Storybook shows © → Terms → icons, with the icons
+   lined up with the logo. These rules apply that newer order on small screens only. */
+@media (max-width: 47.9375em) {
+  .footer .footer-bottom { flex-direction: column; }
+  .footer .footer-bottom .footer-lists { margin: var(--undpds-spacing-04, 12px) var(--undpds-spacing-05, 16px) var(--undpds-spacing-07, 32px); }
+  .footer .show-small .footer-icons { margin-left: 0; margin-right: 0; }
+  .footer .show-small .footer-icons li:first-child a { margin-inline-start: 0; }
+}
