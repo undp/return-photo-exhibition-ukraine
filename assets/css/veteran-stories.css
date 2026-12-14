@@ -1108,11 +1108,15 @@
   line-height: 1.142;
   text-decoration: none;
   text-transform: uppercase;
-  transition: border-color .2s;
 }
 :lang(uk) .vs-header .vs-header__site { font-weight: 700; } /* the design system's semibold has no Cyrillic */
-.vs-header .vs-header__site:hover,
-.vs-header .vs-header__site:focus-visible { border-bottom-color: #fff; }
+/* no hover effect: override the design system's link hover */
+.vs-header .vs-header__site:hover {
+  border-bottom-color: rgba(255, 255, 255, .7);
+  background: none;
+  color: #fff;
+  text-decoration: none;
+}
 .vs-header__page {
   margin-top: 6px;
   font-family: var(--vs-head);
